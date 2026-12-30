@@ -16,8 +16,8 @@ export default function LandingPage() {
   const { isAuthenticated, user } = useAuth();
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
-      <header className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div className="min-h-screen bg-[#EDE4FF] text-slate-900">
+      <header className="sticky top-0 z-20 bg-[#EDE4FF]/95 backdrop-blur border-b border-purple-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center">
@@ -50,9 +50,6 @@ export default function LandingPage() {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 lg:pt-24 lg:pb-20">
         <div className="max-w-3xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700 mb-6">
-            SRIMT Project Assignment · Shubham Singh
-          </span>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
             Smart Resume Analyzer and Job Matching Platform
           </h1>
@@ -70,7 +67,7 @@ export default function LandingPage() {
           </div>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5 border-t border-slate-200 pt-10">
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5 border-t border-purple-200/80 pt-10">
           <div>
             <p className="text-3xl font-bold text-slate-900 tabular-nums">60 / 15 / 15 / 10</p>
             <p className="text-sm text-slate-600 mt-1">
@@ -92,7 +89,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="features" className="bg-slate-50 border-y border-slate-200 py-16">
+      <section id="features" className="bg-[#E6D9FF] border-y border-purple-200/80 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
@@ -196,7 +193,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="roles" className="bg-slate-50 border-t border-slate-200 py-16">
+      <section id="roles" className="bg-[#E6D9FF] border-t border-purple-200/80 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-semibold tracking-tight text-slate-900 mb-8">
             Three dedicated role experiences
@@ -247,7 +244,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <footer className="border-t border-slate-200 bg-white">
+      <footer className="border-t border-purple-200/80 bg-[#EDE4FF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>SkillMatch Pro — Smart Resume Analyzer and Job Matching Platform</p>
           <p>Assigned to Shubham Singh · SRIMT Project Assignment</p>

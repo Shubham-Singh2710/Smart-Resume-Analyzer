@@ -36,7 +36,13 @@ export function getErrorMessage(error, fallback = 'Something went wrong. Please 
   if (error?.response?.data?.errors?.length) {
     return error.response.data.errors.map((e) => e.message).join(' ');
   }
-  return error?.response?.data?.message || error?.message || fallback;
+  if (error?.response?.data?.message) {
+    return error.response.data.message;
+  }
+  if (!error?.response && (error?.code === 'ERR_NETWORK' || error?.message === 'Network Error')) {
+    return `Cannot reach the backend server (${API_URL}). Please start the backend in a terminal: cd backend; npm run dev`;
+  }
+  return error?.message || fallback;
 }
 
 export default api;

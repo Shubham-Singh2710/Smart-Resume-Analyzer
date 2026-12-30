@@ -44,7 +44,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#EDE4FF] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <Link to="/" className="flex items-center justify-center gap-2.5 mb-6">
           <div className="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center">
@@ -118,7 +118,7 @@ export default function LoginPage() {
             </Link>
           </p>
 
-          <div className="mt-6 pt-5 border-t border-slate-200">
+          <div className="mt-6 pt-5 border-t border-purple-200/80">
             <p className="text-xs font-medium text-slate-500 uppercase tracking-wide mb-2.5">
               Demo Accounts (click to fill)
             </p>

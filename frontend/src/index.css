@@ -8,22 +8,22 @@
   }
 
   body {
-    background-color: #EDE4FF;
-    @apply text-slate-900;
+    background-color: #F4F8F8;
+    color: #0F2027;
   }
 }
 
 @layer components {
   .card {
-    @apply bg-white border border-purple-200/80 rounded-xl shadow-card;
+    @apply bg-white border border-[#DCE5E6] rounded-2xl shadow-card;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#0F5C59] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#0B4A47] focus:outline-none focus:ring-2 focus:ring-[#0F5C59]/40 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-purple-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-purple-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#DCE5E6] bg-white px-4 py-2 text-sm font-medium text-[#0F2027] transition-colors hover:bg-[#EAF3F2] focus:outline-none focus:ring-2 focus:ring-[#0F5C59]/30 focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-danger {
@@ -31,10 +31,10 @@
   }
 
   .input-field {
-    @apply block w-full rounded-lg border border-purple-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:bg-slate-100;
+    @apply block w-full rounded-lg border border-[#CFDADB] bg-white px-3.5 py-2.5 text-sm text-[#0F2027] placeholder-[#8A9EA1] transition-colors focus:border-[#0F5C59] focus:outline-none focus:ring-2 focus:ring-[#0F5C59]/15 disabled:bg-slate-100;
   }
 
   .label-text {
-    @apply block text-sm font-medium text-slate-700 mb-1.5;
+    @apply block text-sm font-semibold text-[#0F2027] mb-1.5;
   }
 }

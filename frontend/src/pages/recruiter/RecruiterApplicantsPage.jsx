@@ -237,7 +237,7 @@ export default function RecruiterApplicantsPage() {
 
       {selected && (
         <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/40">
-          <div className="w-full max-w-2xl bg-[#EDE4FF] h-full overflow-y-auto shadow-elevated p-6 space-y-5">
+          <div className="w-full max-w-2xl bg-[#F4F8F8] h-full overflow-y-auto shadow-elevated p-6 space-y-5">
             <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-200">
               <div>
                 <h2 className="text-xl font-semibold text-slate-900">{selected.candidate_name}</h2>

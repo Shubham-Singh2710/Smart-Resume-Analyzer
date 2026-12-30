@@ -60,22 +60,22 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#EDE4FF] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
+    <div className="min-h-screen bg-[#F4F8F8] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <div className="sm:mx-auto sm:w-full sm:max-w-[460px]">
         <Link to="/" className="flex items-center justify-center gap-2.5 mb-6">
-          <div className="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+          <div className="w-9 h-9 rounded-lg bg-[#0F5C59] text-white flex items-center justify-center">
             <Target className="w-5 h-5" />
           </div>
-          <span className="text-lg font-bold tracking-tight text-slate-900">SkillMatch Pro</span>
+          <span className="text-lg font-bold tracking-tight text-[#0F2027]">SkillMatch Pro</span>
         </Link>
-        <h1 className="text-center text-2xl font-semibold text-slate-900">Create your account</h1>
-        <p className="mt-1.5 text-center text-sm text-slate-500">
+        <h1 className="text-center text-2xl font-bold text-[#0F2027]">Create your account</h1>
+        <p className="mt-1.5 text-center text-sm text-[#607378]">
           Choose Candidate or Recruiter to get started
         </p>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="card p-6 sm:p-8">
+      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-[460px]">
+        <div className="bg-white border border-[#DCE5E6] rounded-2xl shadow-card px-8 py-8">
           <div className="grid grid-cols-2 gap-3 mb-5">
             {[
               { value: 'candidate', label: 'Candidate', icon: User },
@@ -90,8 +90,8 @@ export default function RegisterPage() {
                   onClick={() => setForm((p) => ({ ...p, role: opt.value }))}
                   className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors ${
                     active
-                      ? 'border-blue-600 bg-blue-50 text-blue-700'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                      ? 'border-[#0F5C59] bg-[#EAF3F2] text-[#0F5C59]'
+                      : 'border-[#DCE5E6] bg-white text-[#4A5E63] hover:bg-[#F4F8F8]'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -198,9 +198,9 @@ export default function RegisterPage() {
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-slate-600">
+          <p className="mt-6 text-center text-sm text-[#4A5E63]">
             Already have an account?{' '}
-            <Link to="/login" className="font-medium text-blue-600 hover:text-blue-700">
+            <Link to="/login" className="font-semibold text-[#0F5C59] hover:text-[#0B4A47]">
               Sign in
             </Link>
           </p>

@@ -1,17 +1,11 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Target, Loader2, Eye, EyeOff } from 'lucide-react';
+import { Target, Loader2, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 import { getErrorMessage } from '../../api/client';
 import { getRoleHome } from '../../utils/format';
 import { ErrorBanner } from '../../components/common/UI';
-
-const DEMO_ACCOUNTS = [
-  { role: 'Candidate', email: 'candidate@srimt.example.com', password: 'Candidate@123' },
-  { role: 'Recruiter', email: 'recruiter@techcorp.example.com', password: 'Recruiter@123' },
-  { role: 'Admin', email: 'admin@srimt.edu.in', password: 'ChangeMe@Admin2026' },
-];
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -22,6 +16,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [isAdminLogin, setIsAdminLogin] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
@@ -44,29 +39,30 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#EDE4FF] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <Link to="/" className="flex items-center justify-center gap-2.5 mb-6">
-          <div className="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+    <div className="min-h-screen bg-[#F4F8F8] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <div className="sm:mx-auto sm:w-full sm:max-w-[460px]">
+        <Link to="/" className="flex items-center justify-center gap-2.5 mb-8">
+          <div className="w-9 h-9 rounded-lg bg-[#0F5C59] text-white flex items-center justify-center">
             <Target className="w-5 h-5" />
           </div>
-          <span className="text-lg font-bold tracking-tight text-slate-900">SkillMatch Pro</span>
+          <span className="text-lg font-bold tracking-tight text-[#0F2027]">SkillMatch Pro</span>
         </Link>
-        <h1 className="text-center text-2xl font-semibold text-slate-900">Sign in to your account</h1>
-        <p className="mt-1.5 text-center text-sm text-slate-500">
-          Access your candidate, recruiter, or administrator workspace
-        </p>
-      </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="card p-6 sm:p-8">
+        <div className="bg-white border border-[#DCE5E6] rounded-2xl shadow-card px-8 py-9">
+          {isAdminLogin && (
+            <div className="mb-5 flex items-center justify-center gap-1.5 rounded-full bg-[#EAF3F2] px-3 py-1.5 text-xs font-semibold text-[#0F5C59] w-fit mx-auto">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              Admin Login
+            </div>
+          )}
+
           {error && (
             <div className="mb-4">
               <ErrorBanner message={error} />
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label htmlFor="email" className="label-text">Email address</label>
               <input
@@ -76,8 +72,8 @@ export default function LoginPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                className="input-field"
+                placeholder={isAdminLogin ? 'admin@srimt.edu.in' : 'you@example.com'}
+                className="input-field py-3"
               />
             </div>
 
@@ -92,12 +88,12 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="input-field pr-10"
+                  className="input-field py-3 pr-10"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8A9EA1] hover:text-[#0F2027]"
                   aria-label="Toggle password visibility"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -105,45 +101,34 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <button type="submit" disabled={submitting} className="btn-primary w-full py-2.5">
+            <button
+              type="submit"
+              disabled={submitting}
+              className="btn-primary w-full py-3 text-sm font-semibold"
+            >
               {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
-              Sign in
+              {isAdminLogin ? 'Sign in as Admin' : 'Sign in'}
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-slate-600">
-            Don’t have an account?{' '}
-            <Link to="/register" className="font-medium text-blue-600 hover:text-blue-700">
-              Create one
+          <p className="mt-6 text-center text-sm text-[#4A5E63]">
+            New to SkillMatch Pro?{' '}
+            <Link to="/register" className="font-semibold text-[#0F5C59] hover:text-[#0B4A47]">
+              Create an account
             </Link>
           </p>
 
-          <div className="mt-6 pt-5 border-t border-purple-200/80">
-            <p className="text-xs font-medium text-slate-500 uppercase tracking-wide mb-2.5">
-              Demo Accounts (click to fill)
-            </p>
-            <div className="space-y-2">
-              {DEMO_ACCOUNTS.map((acc) => (
-                <button
-                  key={acc.email}
-                  type="button"
-                  onClick={() => {
-                    setEmail(acc.email);
-                    setPassword(acc.password);
-                    setError('');
-                  }}
-                  className="w-full text-left rounded-lg border border-slate-200 px-3 py-2 hover:bg-slate-50 transition-colors flex items-center justify-between gap-2"
-                >
-                  <div className="min-w-0">
-                    <span className="text-xs font-semibold text-slate-800">{acc.role}</span>
-                    <p className="text-xs text-slate-500 truncate">{acc.email}</p>
-                  </div>
-                  <span className="text-[11px] font-mono text-slate-600 bg-slate-100 px-2 py-0.5 rounded shrink-0">
-                    {acc.password}
-                  </span>
-                </button>
-              ))}
-            </div>
+          <div className="mt-3 text-center">
+            <button
+              type="button"
+              onClick={() => {
+                setIsAdminLogin((prev) => !prev);
+                setError('');
+              }}
+              className="text-xs font-medium text-[#607378] hover:text-[#0F5C59] transition-colors"
+            >
+              {isAdminLogin ? 'Back to User Login' : 'Admin Login'}
+            </button>
           </div>
         </div>
       </div>

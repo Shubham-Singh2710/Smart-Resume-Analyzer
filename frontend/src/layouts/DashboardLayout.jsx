@@ -93,7 +93,7 @@ export default function DashboardLayout() {
     .toUpperCase();
 
   return (
-    <div className="min-h-screen bg-[#EDE4FF] flex">
+    <div className="min-h-screen bg-[#F4F8F8] flex">
       {sidebarOpen && (
         <div
           className="fixed inset-0 z-30 bg-slate-900/40 lg:hidden"
@@ -102,18 +102,18 @@ export default function DashboardLayout() {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-[#F5F0FF] border-r border-purple-200/80 flex flex-col transition-transform duration-200 lg:translate-x-0 lg:static ${
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-[#DCE5E6] flex flex-col transition-transform duration-200 lg:translate-x-0 lg:static ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="h-16 px-5 flex items-center justify-between border-b border-purple-200/80">
+        <div className="h-16 px-5 flex items-center justify-between border-b border-[#DCE5E6]">
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#0F5C59] text-white flex items-center justify-center">
               <Target className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-sm font-bold text-slate-900 leading-none">SkillMatch Pro</p>
-              <p className="text-[11px] text-slate-500 mt-0.5">{roleLabel} Workspace</p>
+              <p className="text-sm font-bold text-[#0F2027] leading-none">SkillMatch Pro</p>
+              <p className="text-[11px] text-[#607378] mt-0.5">{roleLabel} Workspace</p>
             </div>
           </Link>
           <button
@@ -137,8 +137,8 @@ export default function DashboardLayout() {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-blue-50 text-blue-700'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                      ? 'bg-[#EAF3F2] text-[#0F5C59]'
+                      : 'text-[#4A5E63] hover:bg-[#F4F8F8] hover:text-[#0F2027]'
                   }`
                 }
               >
@@ -154,7 +154,7 @@ export default function DashboardLayout() {
           })}
         </nav>
 
-        <div className="p-3 border-t border-purple-200/80">
+        <div className="p-3 border-t border-[#DCE5E6]">
           <div className="flex items-center gap-3 px-2 py-2 rounded-lg">
             <div className="w-9 h-9 rounded-full bg-slate-900 text-white text-xs font-semibold flex items-center justify-center shrink-0">
               {initials}
@@ -175,7 +175,7 @@ export default function DashboardLayout() {
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 bg-[#F5F0FF]/95 backdrop-blur border-b border-purple-200/80 sticky top-0 z-20 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="h-16 bg-white/95 backdrop-blur border-b border-[#DCE5E6] sticky top-0 z-20 px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}
@@ -264,7 +264,7 @@ export default function DashboardLayout() {
               </div>
             )}
 
-            <span className="inline-flex items-center rounded-md border border-purple-200 bg-[#EDE4FF] px-2.5 py-1 text-xs font-medium text-slate-800">
+            <span className="inline-flex items-center rounded-md border border-[#DCE5E6] bg-[#EAF3F2] px-2.5 py-1 text-xs font-medium text-[#0F5C59]">
               {roleLabel}
             </span>
           </div>

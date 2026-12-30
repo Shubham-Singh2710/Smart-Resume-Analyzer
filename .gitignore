@@ -2,6 +2,7 @@ node_modules/
 build/
 .env
 .env.local
+backend/.env
 frontend/.env
 *.log
 coverage/

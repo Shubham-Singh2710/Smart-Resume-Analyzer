@@ -1,24 +1,10 @@
 const express = require('express');
-const { body, validationResult } = require('express-validator');
+const { body } = require('express-validator');
 const authController = require('../controllers/authController');
 const { authenticate } = require('../middleware/auth');
+const { handleValidation } = require('../middleware/validate');
 
 const router = express.Router();
-
-function handleValidation(req, res, next) {
-  const errors = validationResult(req);
-  if (!errors.isEmpty()) {
-    return res.status(400).json({
-      success: false,
-      message: 'Validation failed. Please review the highlighted fields.',
-      errors: errors.array().map((e) => ({
-        field: e.path || e.param,
-        message: e.msg,
-      })),
-    });
-  }
-  next();
-}
 
 const registerValidator = [
   body('full_name')

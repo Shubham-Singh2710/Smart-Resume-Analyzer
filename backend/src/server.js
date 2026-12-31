@@ -6,6 +6,8 @@ const cors = require('cors');
 const helmet = require('helmet');
 const { checkConnection } = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const candidateRoutes = require('./routes/candidateRoutes');
+const recruiterRoutes = require('./routes/recruiterRoutes');
 
 const app = express();
 const PORT = parseInt(process.env.PORT || '5000', 10);
@@ -46,6 +48,8 @@ app.get('/api/health', async (_req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/candidate', candidateRoutes);
+app.use('/api/recruiter', recruiterRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
@@ -55,6 +59,24 @@ app.use((req, res) => {
 });
 
 app.use((err, _req, res, _next) => {
+  if (err.code === '23505') {
+    return res.status(409).json({
+      success: false,
+      message: 'A record with this unique value already exists.',
+    });
+  }
+  if (err.code === '22P02') {
+    return res.status(400).json({
+      success: false,
+      message: 'Invalid identifier or input syntax.',
+    });
+  }
+  if (err.code === '23503') {
+    return res.status(400).json({
+      success: false,
+      message: 'Referenced resource does not exist.',
+    });
+  }
   console.error('[ERROR]', err.message);
   res.status(err.statusCode || 500).json({
     success: false,
@@ -71,7 +93,7 @@ async function startServer() {
   }
 
   app.listen(PORT, () => {
-    console.log(`Auth server running on http://localhost:${PORT}`);
+    console.log(`Server running on http://localhost:${PORT}`);
   });
 }
 
